@@ -1,0 +1,91 @@
+{
+  "config": {
+    "flow_title": "WarmteBaas ({url})",
+    "step": {
+      "user": {
+        "title": "Connect WarmteBaas",
+        "description": "Enter the address of WarmteBaas and a pairing code. Create the pairing code in the WarmteBaas dashboard: Settings, Configuration, Home Assistant. Home Assistant only gets permission to control temperatures.",
+        "data": {
+          "url": "WarmteBaas address (e.g. http://192.168.1.20:8484)",
+          "code": "Pairing code"
+        }
+      },
+      "pair": {
+        "title": "WarmteBaas found",
+        "description": "WarmteBaas was found at {url}. Create a pairing code in the WarmteBaas dashboard (Settings, Configuration, Home Assistant) and enter it here.",
+        "data": {
+          "code": "Pairing code"
+        }
+      },
+      "reauth_confirm": {
+        "title": "Reconnect WarmteBaas",
+        "description": "The connection no longer works (for example because access was revoked in WarmteBaas). Create a new pairing code in the dashboard and enter it here.",
+        "data": {
+          "code": "Pairing code"
+        }
+      }
+    },
+    "error": {
+      "invalid_code": "Pairing code is wrong, already used or expired. Create a new one in the dashboard.",
+      "too_many_attempts": "Too many attempts. Wait a minute and try again.",
+      "cannot_connect": "WarmteBaas cannot be reached at this address.",
+      "invalid_auth": "WarmteBaas refuses access. Create a new pairing code.",
+      "unknown": "Unexpected error.",
+      "invalid_url": "Invalid address. Use for example http://192.168.1.20:8484 (no user name, ? or #).",
+      "insecure_url": "Unencrypted http is only allowed to an IP address on your own network (e.g. http://192.168.1.20:8484). Use https otherwise."
+    },
+    "abort": {
+      "already_configured": "This WarmteBaas is already connected.",
+      "reauth_successful": "Reconnected.",
+      "not_local": "This WarmteBaas has no address on your own network."
+    }
+  },
+  "entity": {
+    "select": {
+      "mode_preference": {
+        "name": "Mode preference",
+        "state": {
+          "auto": "Automatic",
+          "heat": "Heating",
+          "cool": "Cooling"
+        }
+      }
+    },
+    "switch": {
+      "pause": {
+        "name": "Pause / vacation"
+      }
+    },
+    "button": {
+      "resume_program": {
+        "name": "Resume program"
+      }
+    },
+    "sensor": {
+      "hot_water_top": {
+        "name": "Hot water top"
+      },
+      "hot_water_bottom": {
+        "name": "Hot water bottom"
+      },
+      "hot_water_target": {
+        "name": "Hot water target (active)"
+      },
+      "hot_water_vacation_target": {
+        "name": "Hot water vacation target"
+      },
+      "system_mode": {
+        "name": "System mode",
+        "state": {
+          "heat": "Heating",
+          "cool": "Cooling"
+        }
+      }
+    },
+    "binary_sensor": {
+      "simulation": {
+        "name": "Simulation"
+      }
+    }
+  }
+}

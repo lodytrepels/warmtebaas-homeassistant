@@ -1,0 +1,91 @@
+{
+  "config": {
+    "flow_title": "WarmteBaas ({url})",
+    "step": {
+      "user": {
+        "title": "WarmteBaas koppelen",
+        "description": "Vul het adres van WarmteBaas in en een koppelcode. De koppelcode maak je in het dashboard van WarmteBaas: Instellingen, Configuratie, Home Assistant. Home Assistant krijgt alleen het recht om temperaturen te bedienen.",
+        "data": {
+          "url": "Adres van WarmteBaas (bijv. http://192.168.1.20:8484)",
+          "code": "Koppelcode"
+        }
+      },
+      "pair": {
+        "title": "WarmteBaas gevonden",
+        "description": "WarmteBaas is gevonden op {url}. Maak in het dashboard van WarmteBaas een koppelcode (Instellingen, Configuratie, Home Assistant) en vul die hier in.",
+        "data": {
+          "code": "Koppelcode"
+        }
+      },
+      "reauth_confirm": {
+        "title": "WarmteBaas opnieuw koppelen",
+        "description": "De koppeling werkt niet meer (bijvoorbeeld omdat de toegang in WarmteBaas is ingetrokken). Maak in het dashboard een nieuwe koppelcode en vul die hier in.",
+        "data": {
+          "code": "Koppelcode"
+        }
+      }
+    },
+    "error": {
+      "invalid_code": "Koppelcode onjuist, al gebruikt of verlopen. Maak een nieuwe in het dashboard.",
+      "too_many_attempts": "Te veel pogingen. Wacht een minuut en probeer het opnieuw.",
+      "cannot_connect": "WarmteBaas is niet bereikbaar op dit adres.",
+      "invalid_auth": "WarmteBaas weigert de toegang. Maak een nieuwe koppelcode.",
+      "unknown": "Onverwachte fout.",
+      "invalid_url": "Ongeldig adres. Gebruik bijvoorbeeld http://192.168.1.20:8484 (zonder gebruikersnaam, ? of #).",
+      "insecure_url": "Onversleuteld http is alleen toegestaan naar een ip-adres op je eigen netwerk (bijv. http://192.168.1.20:8484). Gebruik anders https."
+    },
+    "abort": {
+      "already_configured": "Deze WarmteBaas is al gekoppeld.",
+      "reauth_successful": "Opnieuw gekoppeld.",
+      "not_local": "Deze WarmteBaas heeft geen adres op je eigen netwerk."
+    }
+  },
+  "entity": {
+    "select": {
+      "mode_preference": {
+        "name": "Modusvoorkeur",
+        "state": {
+          "auto": "Automatisch",
+          "heat": "Verwarmen",
+          "cool": "Koelen"
+        }
+      }
+    },
+    "switch": {
+      "pause": {
+        "name": "Pauze / vakantie"
+      }
+    },
+    "button": {
+      "resume_program": {
+        "name": "Programma hervatten"
+      }
+    },
+    "sensor": {
+      "hot_water_top": {
+        "name": "Tapwater boven"
+      },
+      "hot_water_bottom": {
+        "name": "Tapwater onder"
+      },
+      "hot_water_target": {
+        "name": "Tapwater doel (actief)"
+      },
+      "hot_water_vacation_target": {
+        "name": "Tapwater vakantiedoel"
+      },
+      "system_mode": {
+        "name": "Systeemmodus",
+        "state": {
+          "heat": "Verwarmen",
+          "cool": "Koelen"
+        }
+      }
+    },
+    "binary_sensor": {
+      "simulation": {
+        "name": "Simulatie"
+      }
+    }
+  }
+}
