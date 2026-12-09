@@ -1,6 +1,7 @@
 """Configuratieflow. Home Assistant vindt WarmteBaas vanzelf via zeroconf (`_warmtebaas._tcp`), of je vult het adres in. Koppelen gaat met een koppelcode uit het
-dashboard (Instellingen, Configuratie, Home Assistant): WarmteBaas wisselt die één keer in voor een eigen token met alleen het recht 'control'. Daarna wordt de verbinding
-met leesverzoeken gecontroleerd (/whoami en /status); er wordt niets in de regeling gewijzigd."""
+dashboard (Instellingen, Configuratie, Home Assistant): WarmteBaas wisselt die één keer in voor een eigen token met de rechten 'control' en 'sensor_push'. Daarna wordt
+de verbinding met leesverzoeken gecontroleerd (/whoami en /status); er wordt niets in de regeling gewijzigd. In de opties kies je welke sensoren WarmteBaas mag gebruiken
+(D-177)."""
 
 from __future__ import annotations
 
@@ -8,14 +9,16 @@ import ipaddress
 from typing import Any
 
 import voluptuous as vol
-from homeassistant.config_entries import ConfigFlow, ConfigFlowResult
+from homeassistant.config_entries import ConfigFlow, ConfigFlowResult, OptionsFlow
+from homeassistant.core import callback
+from homeassistant.helpers import selector
 from homeassistant.helpers.aiohttp_client import async_get_clientsession
 from homeassistant.helpers.service_info.zeroconf import ZeroconfServiceInfo
 
 from .client import (
     WarmteBaasApiError, WarmteBaasAuthError, WarmteBaasClient, WarmteBaasConnectionError, WarmteBaasError, WarmteBaasPairingError, claim_pairing, is_local_ip, url_problem,
 )
-from .const import CONF_CODE, CONF_TOKEN, CONF_URL, DEFAULT_PORT, DOMAIN
+from .const import CONF_CODE, CONF_SHARED, CONF_TOKEN, CONF_URL, DEFAULT_PORT, DOMAIN
 
 SCHEMA_USER = vol.Schema({vol.Required(CONF_URL): str, vol.Required(CONF_CODE): str})
 SCHEMA_CODE = vol.Schema({vol.Required(CONF_CODE): str})
@@ -76,6 +79,11 @@ def _error_for(exc: Exception) -> str:
 class WarmteBaasConfigFlow(ConfigFlow, domain=DOMAIN):
     VERSION = 1
 
+    @staticmethod
+    @callback
+    def async_get_options_flow(config_entry) -> "WarmteBaasOptionsFlow":
+        return WarmteBaasOptionsFlow()
+
     def __init__(self) -> None:
         super().__init__()
         self._url: str | None = None
@@ -135,3 +143,15 @@ class WarmteBaasConfigFlow(ConfigFlow, domain=DOMAIN):
             else:
                 return self.async_update_reload_and_abort(entry, data_updates={CONF_TOKEN: token})
         return self.async_show_form(step_id="reauth_confirm", data_schema=SCHEMA_CODE, errors=errors)
+
+
+class WarmteBaasOptionsFlow(OptionsFlow):
+    """D-177: welke temperatuur- en vochtsensoren WarmteBaas mag gebruiken. Welke ruimte een sensor meet, kies je daarna in het dashboard van WarmteBaas."""
+
+    async def async_step_init(self, user_input: dict[str, Any] | None = None) -> ConfigFlowResult:
+        if user_input is not None:
+            return self.async_create_entry(data={CONF_SHARED: list(user_input.get(CONF_SHARED) or [])})
+        current = list((self.config_entry.options or {}).get(CONF_SHARED) or [])
+        schema = vol.Schema({vol.Optional(CONF_SHARED, default=current): selector.EntitySelector(
+            selector.EntitySelectorConfig(domain="sensor", device_class=["temperature", "humidity"], multiple=True))})
+        return self.async_show_form(step_id="init", data_schema=schema)

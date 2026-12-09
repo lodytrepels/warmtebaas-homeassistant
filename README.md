@@ -11,7 +11,16 @@ Koppel Home Assistant met WarmteBaas, de regelaar voor vloerverwarming met een w
 
 ## Wat Home Assistant mag
 
-Home Assistant krijgt een eigen toegang met alleen het recht om te bedienen: tijdelijke temperaturen per ruimte, programma hervatten, modusvoorkeur en pauze. Instellingen van WarmteBaas kan Home Assistant niet wijzigen. Elke wijziging gaat via WarmteBaas, die zijn eigen veiligheidsregels toepast. Intrekken kan in het dashboard van WarmteBaas.
+Home Assistant krijgt een eigen toegang met alleen het recht om te bedienen (tijdelijke temperaturen per ruimte, programma hervatten, modusvoorkeur en pauze) en om sensormetingen aan te leveren. Instellingen van WarmteBaas kan Home Assistant niet wijzigen. Elke wijziging gaat via WarmteBaas, die zijn eigen veiligheidsregels toepast. Intrekken kan in het dashboard van WarmteBaas.
+
+## Sensoren delen met WarmteBaas
+
+Heb je temperatuur- of vochtsensoren in Home Assistant, dan kan WarmteBaas daarop regelen.
+
+1. Kies in Home Assistant bij de WarmteBaas-integratie **Configureren** en selecteer de sensoren die je wilt delen. Home Assistant stuurt hun metingen bij elke verandering en elke 5 minuten.
+2. Koppel ze in het dashboard van WarmteBaas aan een ruimte of de technische ruimte: **Instellingen > Configuratie > Sensoren uit Home Assistant**.
+
+WarmteBaas waarschuwt als een sensor een uur niets meldt en gebruikt hem na twee uur niet meer. Was Home Assistant al gekoppeld vóór versie 0.3.0? Koppel dan opnieuw met een nieuwe koppelcode om sensoren te kunnen delen.
 
 ## Entiteiten
 

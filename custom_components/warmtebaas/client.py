@@ -48,7 +48,7 @@ def url_problem(url: str) -> str | None:
 
 
 async def claim_pairing(base_url: str, code: str, request: Request, name: str = "Home Assistant") -> str:
-    """Wisselt een koppelcode uit het dashboard in voor een eigen token (alleen het recht 'control'). De code werkt één keer en is tien minuten geldig."""
+    """Wisselt een koppelcode uit het dashboard in voor een eigen token (de rechten 'control' en 'sensor_push'). De code werkt één keer en is tien minuten geldig."""
     headers = {"Accept": "application/json", "X-WarmteBaas-Client": "homeassistant"}       # zonder token vraagt WarmteBaas deze kop (CSRF-bescherming)
     try:
         status, data = await request("POST", base_url.rstrip("/") + "/api/v1/pairing/claim", headers, {"code": code, "name": name})
@@ -125,3 +125,7 @@ class WarmteBaasClient:
 
     async def set_pause(self, active: bool) -> dict:
         return await self._call("PUT", "/pause", {"active": bool(active)}, mutate=True)
+
+    # --- sensoren delen (D-177): alleen metingen aanleveren (recht 'sensor_push') ----------------------------------------------------------------
+    async def push_readings(self, readings: list[dict]) -> dict:
+        return await self._call("POST", "/homeassistant/readings", {"readings": readings}, mutate=True)

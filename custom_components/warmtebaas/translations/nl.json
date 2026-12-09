@@ -4,7 +4,7 @@
     "step": {
       "user": {
         "title": "WarmteBaas koppelen",
-        "description": "Vul het adres van WarmteBaas in en een koppelcode. De koppelcode maak je in het dashboard van WarmteBaas: Instellingen, Configuratie, Home Assistant. Home Assistant krijgt alleen het recht om temperaturen te bedienen.",
+        "description": "Vul het adres van WarmteBaas in en een koppelcode. De koppelcode maak je in het dashboard van WarmteBaas: Instellingen, Configuratie, Home Assistant. Home Assistant krijgt alleen het recht om temperaturen te bedienen en sensormetingen aan te leveren.",
         "data": {
           "url": "Adres van WarmteBaas (bijv. http://192.168.1.20:8484)",
           "code": "Koppelcode"
@@ -85,6 +85,17 @@
     "binary_sensor": {
       "simulation": {
         "name": "Simulatie"
+      }
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Sensoren delen met WarmteBaas",
+        "description": "Kies welke temperatuur- en vochtsensoren WarmteBaas mag gebruiken. Home Assistant stuurt hun metingen bij elke verandering en elke 5 minuten naar WarmteBaas. Welke ruimte een sensor meet, kies je daarna in het dashboard van WarmteBaas (Instellingen, Configuratie, Sensoren uit Home Assistant). Werkt het niet? Koppel dan opnieuw met een nieuwe koppelcode.",
+        "data": {
+          "shared_sensors": "Sensoren"
+        }
       }
     }
   }
